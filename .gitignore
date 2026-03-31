@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# AWS credentials (NEVER commit these)
+.aws/
+*.pem
+credentials
+config
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output files
+*.txt
+!requirements.txt
+account.txt
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
