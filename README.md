@@ -6,13 +6,13 @@
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Author](https://img.shields.io/badge/author-Anubhav%20Dhakal-purple.svg)](https://github.com/Experience-rookie)
 
-`s3recon` is a cloud penetration testing tool that discovers the **AWS account ID** of any S3 bucket owner — even completely private ones. This is useful during cloud red team engagements when you encounter S3 buckets and need to identify what AWS account they belong to, which lets you then enumerate SNS topics, Lambda functions, or other resources in that account.
+`s3recon` is a cloud penetration testing tool that discovers the **AWS account ID** of any S3 bucket owner even completely private ones. This is useful during cloud red team engagements when you encounter S3 buckets and need to identify what AWS account they belong to, which lets you then enumerate SNS topics, Lambda functions, or other resources in that account.
 
 Built while solving the **Wiz Cloud Security Championship Challenge 10 — "Happy Birthday S3"**.
 
 ---
 
-## 📖 How It Works
+## How It Works
 
 AWS IAM has a condition key called `s3:ResourceAccount` that allows you to restrict S3 access to buckets owned by specific accounts. It supports wildcards (`*`).
 
@@ -31,11 +31,9 @@ Position 2: test 30* → denied, 37* → ALLOWED → second digit = 7
 Position 12: → 370540381921  ✓
 ```
 
-This technique was originally documented by the [Cloudar team](https://cloudar.be/awsblog/finding-the-account-id-of-any-public-s3-bucket/) and implemented in [s3-account-search](https://github.com/WeAreCloudar/s3-account-search). `s3recon` is an enhanced version with parallel discovery, better UX, and a clean package structure.
-
 ---
 
-## 🚀 Installation
+## Installation
 
 ### From PyPI (recommended)
 ```bash
@@ -61,7 +59,7 @@ python3 -m s3recon.cli --help
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 ### 1. AWS Credentials
 You need any valid AWS credentials — even a free-tier personal account works. Set them up via:
@@ -107,7 +105,7 @@ aws iam attach-role-policy \
 
 ---
 
-## 💻 Usage
+## Usage
 
 ```bash
 s3recon --role ROLE_ARN --bucket BUCKET [options]
@@ -135,7 +133,7 @@ s3://my-bucket/app.js        # s3:// with object key
 
 ---
 
-## 📚 Examples
+## Examples
 
 ### Basic — bucket only
 ```bash
@@ -187,7 +185,7 @@ echo "Found account: $ACCOUNT"
 
 ---
 
-## 🖥️ Sample Output
+## Sample Output
 
 ```
  ____  _____                      
@@ -234,24 +232,10 @@ echo "Found account: $ACCOUNT"
 
 ---
 
-## 🔗 Real-World Attack Chain Example
-
-This tool was critical in solving the **Wiz Cloud Security Championship Challenge 10**. Here's how it fit into the full attack chain:
-
-```
-1. Recon          → Found S3 bucket: wiz-birthday-s3-party (hosts website)
-2. s3recon        → Discovered infrastructure account ID: 370540381921
-3. SNS Subscribe  → Cross-account subscribe to BirthdayPartyInvites topic
-                    (endpoint bypass: ?x=user@company.com satisfies StringLike condition)
-4. Token Capture  → Received invitation token via SNS notification webhook
-5. API Bypass     → Content-Type: text/plain bypasses API Gateway schema validation
-6. Path Traversal → os.path.join("templates", "/flag") = "/flag.txt" (absolute path injection)
-7. Flag           → Private file read from S3, rendered as birthday card URL
-```
 
 ---
 
-## ⚠️ Legal Disclaimer
+## Legal Disclaimer
 
 This tool is intended for **authorized security testing only**.
 
@@ -261,7 +245,7 @@ This tool is intended for **authorized security testing only**.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Pull requests are welcome! Ideas for improvement:
 
@@ -279,14 +263,8 @@ pip install -e ".[dev]"
 
 ---
 
-## 📜 Credits
-
-- Original technique by [Cloudar](https://cloudar.be/awsblog/finding-the-account-id-of-any-public-s3-bucket/)
-- Inspired by [s3-account-search](https://github.com/WeAreCloudar/s3-account-search) by WeAreCloudar
-- Built while solving [Wiz Cloud Security Championship](https://cloudsecuritychampionship.com) Challenge 10
-
 ---
 
-## 📄 License
+## License
 
 MIT — see [LICENSE](LICENSE)
